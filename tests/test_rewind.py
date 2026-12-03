@@ -1539,7 +1539,8 @@ class StartFilesTests(unittest.TestCase):
         text = raw.decode("utf-8")
         self.assertTrue(text.startswith("#!/bin/bash\n"))
         self.assertNotIn(b"\r", raw)
-        self.assertTrue(path.stat().st_mode & 0o111, "must be executable")
+        if sys.platform != "win32":  # Windows checkouts do not keep the executable bit
+            self.assertTrue(path.stat().st_mode & 0o111, "must be executable")
         self.assertIn('cd "$(dirname "$0")"', text)
         self.assertIn("sys.version_info >= (3, 9)", text)
         self.assertIn("--time-zone auto", text)
@@ -1598,8 +1599,8 @@ class StartFilesTests(unittest.TestCase):
     def test_cursor_and_windows_roots(self):
         with patch.dict("os.environ", {"APPDATA": "/fake/AppData/Roaming"}):
             roots = rewind.defaults()
-        cursor = [str(path) for kind, path in roots if kind == "cursor"]
-        self.assertIn(str(Path("/fake/AppData/Roaming/Cursor/User")), cursor)
+        cursor = [path.as_posix() for kind, path in roots if kind == "cursor"]
+        self.assertIn(Path("/fake/AppData/Roaming/Cursor/User").as_posix(), cursor)
         self.assertTrue(any(p.endswith("Library/Application Support/Cursor/User") for p in cursor))
 
 
