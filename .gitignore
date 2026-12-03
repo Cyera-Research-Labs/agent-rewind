@@ -1,0 +1,20 @@
+__pycache__/
+out/
+.venv
+.venv/
+.DS_Store
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.jsonl
+*.sqlite*
+*.db
+*.mp4
+*.webm
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Licensed Cyera brand fonts, used only for local builds. Never commit.
+assets/brand-fonts/

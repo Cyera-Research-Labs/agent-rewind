@@ -1,0 +1,2 @@
+# Optional browser verification and video export. Scanner runtime uses only Python.
+playwright==1.57.0

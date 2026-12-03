@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Agent Rewind</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32.2632 32.3976%22%3E%3Cstyle%3Epath{fill:%23160923}%3C/style%3E%3Cpath d=%22M11.0273 32.3973C12.0482 32.3973 13.0137 31.9943 13.747 31.2626L14.8563 30.1532C15.185 29.823 15.6449 29.6333 16.1206 29.6333C16.5962 29.6333 17.0561 29.823 17.3864 30.1532L18.4958 31.2626C19.2274 31.9943 20.193 32.3973 21.2154 32.3973C23.3299 32.3973 25.0492 30.67 25.0492 28.5477V26.9737C25.0492 25.9797 25.8536 25.1722 26.8429 25.1722H28.4089C30.5234 25.1722 32.2427 23.4449 32.2427 21.3226C32.2427 20.297 31.8429 19.3251 31.116 18.5871L30.0066 17.4777C29.6716 17.1332 29.4867 16.6813 29.4867 16.204C29.4867 15.7268 29.6668 15.2701 30.0066 14.9319L31.1381 13.832C31.865 13.0972 32.2648 12.1269 32.2648 11.0965V10.9875C32.2648 8.91413 30.585 7.22638 28.5195 7.22638H28.431C26.3056 7.22638 24.5751 8.95363 24.5751 11.076C24.5751 12.1016 24.9749 13.0735 25.7019 13.8115L26.8112 14.9208C27.1463 15.2558 27.3312 15.7078 27.3312 16.1945C27.3312 16.6813 27.1463 17.1237 26.8128 17.4682L25.7019 18.5792C24.9749 19.314 24.5751 20.2843 24.5751 21.3147V22.8886C24.5751 23.8811 23.7708 24.6886 22.7815 24.6886H21.2154C20.1946 24.6886 19.229 25.0916 18.4958 25.8232L17.3864 26.9216C17.0514 27.255 16.601 27.4383 16.1206 27.4383C15.6402 27.4383 15.1914 27.255 14.8563 26.9216L13.7454 25.8122C13.0137 25.0805 12.0482 24.6775 11.0257 24.6775H9.45964C8.47038 24.6775 7.66443 23.87 7.66443 22.876V21.302C7.66443 20.2748 7.26462 19.303 6.53768 18.5665L5.42832 17.4572C5.0933 17.1127 4.9084 16.6607 4.9084 16.1835C4.9084 15.7062 5.0933 15.2527 5.42674 14.9098L6.5361 13.8004C7.26304 13.0656 7.66285 12.0953 7.66285 11.0649V9.49093C7.66443 8.49851 8.47038 7.69098 9.45806 7.69098H11.0241C13.1322 7.69098 14.8516 5.96846 14.8579 3.85087C14.8516 1.72854 13.1322 0.00128174 11.0241 0.00128174C8.91602 0.00128174 7.19034 1.72854 7.18876 3.85087V5.42484C7.18876 6.41885 6.38439 7.22638 5.39513 7.22638H3.82906C1.71779 7.22638 -0.00156403 8.95837 -0.00156403 11.0886C-0.00156403 12.1142 0.39825 13.0861 1.12518 13.8241L2.23455 14.9335C2.56799 15.278 2.7513 15.7299 2.7513 16.2056C2.7513 16.6813 2.56799 17.1364 2.23455 17.4777L1.12518 18.5887C0.39825 19.3251 -0.00156403 20.297 -0.00156403 21.3242C-0.00156403 23.4465 1.71779 25.1737 3.83222 25.1737H5.39829C6.38756 25.1737 7.19192 25.9813 7.19192 26.9753V28.5493C7.19192 30.6716 8.91128 32.3988 11.0257 32.3988L11.0273 32.3973Z%22/%3E%3Cpath d=%22M21.1236 0.110443C19.0044 0.110443 17.2787 1.84244 17.2787 3.9711C17.2787 6.09975 19.0028 7.83175 21.1236 7.83175C23.2443 7.83175 24.9684 6.09975 24.9684 3.9711C24.9684 1.84244 23.2428 0.110443 21.1236 0.110443Z%22/%3E%3C/svg%3E">
+  <style id="rewind-fonts">/* REWIND_FONTS */</style>
+  <style>/* REWIND_STYLE */</style>
+</head>
+<body class="not-started">
+  <!-- Calm loading veil on Black, pure CSS, so the first paint is never a half-built page.
+       The official Cyera symbol in Lilac, pulsing in opacity only.
+       It sits outside .shell, so the video never records it. Scripts lift it when ready. -->
+  <div class="veil" id="veil" aria-hidden="true">
+    <div class="veil-inner">
+      <svg class="veil-mark" viewBox="0 0 32.2632 32.3976" aria-hidden="true"><path d="M11.0273 32.3973C12.0482 32.3973 13.0137 31.9943 13.747 31.2626L14.8563 30.1532C15.185 29.823 15.6449 29.6333 16.1206 29.6333C16.5962 29.6333 17.0561 29.823 17.3864 30.1532L18.4958 31.2626C19.2274 31.9943 20.193 32.3973 21.2154 32.3973C23.3299 32.3973 25.0492 30.67 25.0492 28.5477V26.9737C25.0492 25.9797 25.8536 25.1722 26.8429 25.1722H28.4089C30.5234 25.1722 32.2427 23.4449 32.2427 21.3226C32.2427 20.297 31.8429 19.3251 31.116 18.5871L30.0066 17.4777C29.6716 17.1332 29.4867 16.6813 29.4867 16.204C29.4867 15.7268 29.6668 15.2701 30.0066 14.9319L31.1381 13.832C31.865 13.0972 32.2648 12.1269 32.2648 11.0965V10.9875C32.2648 8.91413 30.585 7.22638 28.5195 7.22638H28.431C26.3056 7.22638 24.5751 8.95363 24.5751 11.076C24.5751 12.1016 24.9749 13.0735 25.7019 13.8115L26.8112 14.9208C27.1463 15.2558 27.3312 15.7078 27.3312 16.1945C27.3312 16.6813 27.1463 17.1237 26.8128 17.4682L25.7019 18.5792C24.9749 19.314 24.5751 20.2843 24.5751 21.3147V22.8886C24.5751 23.8811 23.7708 24.6886 22.7815 24.6886H21.2154C20.1946 24.6886 19.229 25.0916 18.4958 25.8232L17.3864 26.9216C17.0514 27.255 16.601 27.4383 16.1206 27.4383C15.6402 27.4383 15.1914 27.255 14.8563 26.9216L13.7454 25.8122C13.0137 25.0805 12.0482 24.6775 11.0257 24.6775H9.45964C8.47038 24.6775 7.66443 23.87 7.66443 22.876V21.302C7.66443 20.2748 7.26462 19.303 6.53768 18.5665L5.42832 17.4572C5.0933 17.1127 4.9084 16.6607 4.9084 16.1835C4.9084 15.7062 5.0933 15.2527 5.42674 14.9098L6.5361 13.8004C7.26304 13.0656 7.66285 12.0953 7.66285 11.0649V9.49093C7.66443 8.49851 8.47038 7.69098 9.45806 7.69098H11.0241C13.1322 7.69098 14.8516 5.96846 14.8579 3.85087C14.8516 1.72854 13.1322 0.00128174 11.0241 0.00128174C8.91602 0.00128174 7.19034 1.72854 7.18876 3.85087V5.42484C7.18876 6.41885 6.38439 7.22638 5.39513 7.22638H3.82906C1.71779 7.22638 -0.00156403 8.95837 -0.00156403 11.0886C-0.00156403 12.1142 0.39825 13.0861 1.12518 13.8241L2.23455 14.9335C2.56799 15.278 2.7513 15.7299 2.7513 16.2056C2.7513 16.6813 2.56799 17.1364 2.23455 17.4777L1.12518 18.5887C0.39825 19.3251 -0.00156403 20.297 -0.00156403 21.3242C-0.00156403 23.4465 1.71779 25.1737 3.83222 25.1737H5.39829C6.38756 25.1737 7.19192 25.9813 7.19192 26.9753V28.5493C7.19192 30.6716 8.91128 32.3988 11.0257 32.3988L11.0273 32.3973Z"/><path d="M21.1236 0.110443C19.0044 0.110443 17.2787 1.84244 17.2787 3.9711C17.2787 6.09975 19.0028 7.83175 21.1236 7.83175C23.2443 7.83175 24.9684 6.09975 24.9684 3.9711C24.9684 1.84244 23.2428 0.110443 21.1236 0.110443Z"/></svg>
+      <span class="veil-text">Loading your rewind</span>
+    </div>
+  </div>
+  <div class="shell">
+    <header>
+      <a class="brand" href="https://www.cyera.com" target="_blank" rel="noopener noreferrer" aria-label="Cyera website"><!-- CYERA_LOGO --></a>
+      <span class="divider"></span><span class="eyebrow product-name">Agent Rewind</span>
+      <div class="header-actions">
+        <div class="header-right"><span class="status-dot"></span><span id="source-label">Local replay</span></div>
+        <!-- Music plays the whole way through; its switch lives in the top bar on every screen. -->
+        <button id="music" class="quiet icon-button music-toggle" type="button" aria-label="Background music" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="music-off" d="M3 3l18 18"/></svg></button>
+        <button class="pill-button" id="assets-button" type="button" aria-haspopup="dialog">Assets</button>
+        <button class="quiet icon-button" id="about-button" type="button" aria-label="About this replay"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+      </div>
+    </header>
+    <main>
+      <section class="universe" aria-label="Animated session timeline">
+        <canvas id="universe" aria-label="You at the center, one ring for each kind of agent, sub-agents gathered around the agent that started them."></canvas>
+        <div class="agent-hits" id="agent-hits" aria-label="Agents on screen"></div>
+        <div class="agent-tip" id="agent-tip" role="tooltip" hidden></div>
+        <div class="intro" id="intro">
+          <div class="intro-scroll">
+          <div class="intro-content">
+            <h2 id="intro-title"><span id="intro-span">Your year</span> <em>in agents.</em></h2>
+            <ol class="intro-process" aria-label="How your rewind is made">
+              <li>
+                <button class="step" type="button" aria-expanded="false" aria-controls="step-pop-1">
+                  <span class="step-num" aria-hidden="true">01</span>
+                  <span class="process-art process-sessions" aria-hidden="true">
+                    <svg class="line-icon" viewBox="0 0 150 150" fill="none" stroke="currentColor" stroke-width="1"><g class="atom-spin"><path d="M97.7164 52.7819C109.496 64.5611 117.64 77.7147 121.309 89.4485C124.978 101.205 124.137 111.462 118.049 117.539C111.961 123.627 101.703 124.468 89.9583 120.799C78.2245 117.13 65.0709 108.986 53.2917 97.2066C41.5125 85.4274 33.3682 72.2738 29.6992 60.5401C26.0303 48.7836 26.8708 38.5265 32.9592 32.4495C39.0476 26.3611 49.3047 25.5205 61.0498 29.1895C72.7836 32.8584 85.9372 41.0027 97.7164 52.7819Z" stroke-miterlimit="10"/><path d="M97.7054 97.2184C85.9262 108.998 72.7726 117.142 61.0388 120.811C49.2823 124.48 39.0253 123.639 32.9482 117.551C26.8712 111.462 26.0193 101.205 29.6882 89.4602C33.3571 77.7265 41.5015 64.5728 53.2807 52.7936C65.0599 41.0144 78.2135 32.8701 89.9473 29.2012C101.704 25.5322 111.961 26.3728 118.038 32.4612C124.126 38.5496 124.967 48.8067 121.298 60.5518C117.629 72.2855 109.485 85.4392 97.7054 97.2184Z" stroke-miterlimit="10"/><path d="M118.334 32.9043L117.082 34.1571M33.1426 118.096L34.3954 116.843M36.901 114.338L39.4067 111.832M41.9123 109.326L44.418 106.821M46.9236 104.315L49.4293 101.809M51.9349 99.3038L54.4405 96.7982M56.9462 94.2925L59.4518 91.7869M61.9575 89.2813L64.4631 86.7756M66.9688 84.27L69.4744 81.7643M71.9801 79.2587L74.4857 76.753M76.9913 74.2474L79.497 71.7418M82.0026 69.2361L84.5083 66.7305M87.0139 64.2248L89.5196 61.7192M92.0252 59.2135L94.5309 56.7079M97.0365 54.2022L99.5422 51.6966M102.048 49.191L104.553 46.6853M107.059 44.1797L109.565 41.674M112.07 39.1684L114.576 36.6627"/><path d="M118.312 35.1318C119.555 35.1318 120.562 34.1245 120.562 32.8818C120.562 31.6392 119.555 30.6318 118.312 30.6318C117.07 30.6318 116.062 31.6392 116.062 32.8818C116.062 34.1245 117.07 35.1318 118.312 35.1318Z" fill="currentColor" stroke="none"/><path d="M33.4219 120.323C34.6645 120.323 35.6719 119.316 35.6719 118.073C35.6719 116.831 34.6645 115.823 33.4219 115.823C32.1792 115.823 31.1719 116.831 31.1719 118.073C31.1719 119.316 32.1792 120.323 33.4219 120.323Z" fill="currentColor" stroke="none"/><path d="M33.1426 32.54L34.3954 33.7929M118.334 117.732L117.082 116.479M36.901 36.2985L39.4067 38.8041M41.9123 41.3098L44.418 43.8154M46.9236 46.3211L49.4293 48.8267M51.9349 51.3324L54.4405 53.838M56.9462 56.3436L59.4518 58.8493M61.9575 61.3549L64.4631 63.8606M66.9688 66.3662L69.4744 68.8719M71.9801 71.3775L74.4857 73.8831M76.9913 76.3888L79.497 78.8944M82.0026 81.4001L84.5083 83.9057M87.0139 86.4114L89.5196 88.917M92.0252 91.4227L94.5309 93.9283M97.0365 96.4339L99.5422 98.9396M102.048 101.445L104.553 103.951M107.059 106.457L109.565 108.962M112.07 111.468L114.576 113.973"/></g></svg>
+                  </span>
+                  <span class="step-caption">Agents run sessions</span>
+                  <span class="step-help" aria-hidden="true">?</span>
+                </button>
+                <div class="step-pop" id="step-pop-1" role="note" hidden><strong>Agents run sessions</strong>Each time you start Claude, Codex, Cursor or another coding agent, it runs a session. An agent can start sub-agents to do part of the work.</div>
+              </li>
+              <li>
+                <button class="step" type="button" aria-expanded="false" aria-controls="step-pop-2">
+                  <span class="step-num" aria-hidden="true">02</span>
+                  <span class="process-art process-clues" aria-hidden="true">
+                    <svg class="line-icon" viewBox="0 0 150 150" fill="none" stroke="currentColor" stroke-width="1"><g class="cube-a"><path d="M63.5116 38.1501L43.0116 49.948L22.5 38.1501L43.0116 26.3408L63.5116 38.1501Z" stroke-linejoin="bevel"/><path d="M63.5118 52.3675V38.1504L43.0117 49.9482V72.7644L57.8938 64.1998" stroke-linejoin="bevel"/><path d="M60.9668 62.4224L63.5121 60.9663V55.7725" stroke-linejoin="bevel"/><path d="M43.0116 49.9482V72.7644L22.5 60.9665V38.1504L43.0116 49.9482Z" stroke-linejoin="bevel"/></g><g class="cube-b"><path d="M127.5 38.1501L106.988 49.948L86.4766 38.1501L106.988 26.3408L127.5 38.1501Z" stroke-linejoin="bevel"/><path d="M127.5 60.9665V38.1504L106.988 49.9482V72.7644L127.5 60.9665Z" stroke-linejoin="bevel"/><path d="M91.3838 63.7755L86.4766 60.9665V38.1504L106.988 49.9482V72.7644L94.6743 65.6788" stroke-linejoin="bevel"/></g><g class="cube-c"><path d="M72.2949 79.5975L76.3651 77.2471L81.1691 80.0103" stroke-linejoin="bevel"/><path d="M84.6299 82.0047L96.8749 89.0445L76.3634 100.842L55.8633 89.0445L68.9567 81.5117" stroke-linejoin="bevel"/><path d="M96.8748 111.861V89.0449L76.3633 100.843V123.659L96.8748 111.861Z" stroke-linejoin="bevel"/><path d="M76.3634 100.843V123.659L55.8633 111.861V89.0449L76.3634 100.843Z" stroke-linejoin="bevel"/></g><g class="cube-link"><path d="M54.5965 55.5418L53.5957 54.0078H55.2226M56.5982 58.6097L58.5999 61.6777M60.6015 64.7456L62.6032 67.8136M64.6049 70.8815L66.6065 73.9494M68.6082 77.0174L70.6098 80.0853M72.6115 83.1533L74.6132 86.2212M76.6148 89.2891L77.6157 90.8231L78.5128 89.2891M80.3072 86.2212L82.1015 83.1533M83.8958 80.0853L85.6902 77.0174M87.4845 73.9494L89.2788 70.8815M91.0731 67.8136L92.8675 64.7456M94.6618 61.6777L96.4561 58.6097M98.2505 55.5418L99.1476 54.0078H97.5208M94.2671 54.0078H91.0134M87.7597 54.0078H84.5059M81.2522 54.0078H77.9985M74.7448 54.0078H71.4911M68.2374 54.0078H64.9837M61.73 54.0078H58.4763"/></g></svg>
+                  </span>
+                  <span class="step-caption">They leave local clues</span>
+                  <span class="step-help" aria-hidden="true">?</span>
+                </button>
+                <div class="step-pop" id="step-pop-2" role="note" hidden><strong>They leave local clues</strong>Your agents already keep session records on this computer. Rewind reads when they ran, the model, AI tokens and tool names.</div>
+              </li>
+              <li>
+                <button class="step" type="button" aria-expanded="false" aria-controls="step-pop-3">
+                  <span class="step-num" aria-hidden="true">03</span>
+                  <span class="process-art process-analysis" aria-hidden="true">
+                    <svg class="line-icon" viewBox="0 0 150 150" fill="none" stroke="currentColor" stroke-width="1"><g class="galaxy-outer"><path d="M22.4707 67.0285C22.5565 66.4607 22.6513 65.8958 22.7549 65.3339M89.9676 23.9555C89.3646 23.7781 88.7572 23.6111 88.1456 23.4548M23.4868 61.9813C23.7683 60.8672 24.0849 59.767 24.4356 58.6819M25.5962 55.4529C26.0193 54.3861 26.476 53.3361 26.9648 52.3042M28.5337 49.2521C29.0904 48.25 29.6785 47.2677 30.2967 46.3065M32.2451 43.481C32.9251 42.5595 33.6342 41.6607 34.3709 40.7859M36.6646 38.2325C37.4562 37.4061 38.2741 36.6051 39.1169 35.8309M41.7179 33.5911C42.6078 32.8731 43.5212 32.1831 44.4568 31.5225M47.323 29.6339C48.2968 29.0364 49.2911 28.4693 50.3047 27.934M53.3902 26.4302C54.4318 25.9637 55.4911 25.5297 56.5667 25.1296M59.8205 24.0384C60.9127 23.7113 62.0196 23.4184 63.1399 23.161M66.5068 22.5018C67.6307 22.3195 68.7663 22.1725 69.9125 22.062M73.3362 21.8428C73.9069 21.8246 74.48 21.8154 75.0551 21.8154C75.6875 21.8154 76.3173 21.8266 76.9444 21.8487M80.7133 22.116C81.9736 22.2507 83.2209 22.4298 84.4536 22.6518"/><path d="M22.4707 82.9824C22.5565 83.5502 22.6513 84.115 22.7549 84.6768M120.393 102.786C120.096 103.269 119.792 103.746 119.481 104.217M23.4868 88.029C23.7683 89.1429 24.085 90.243 24.4357 91.3279M25.5966 94.5564C26.0198 95.623 26.4765 96.6729 26.9655 97.7045M28.5346 100.756C29.0915 101.758 29.6797 102.74 30.2981 103.701M32.2468 106.526C32.9269 107.447 33.6361 108.345 34.3729 109.22M36.6669 111.773C37.4586 112.599 38.2765 113.399 39.1195 114.173M41.7206 116.412C42.6105 117.13 43.524 117.82 44.4596 118.48M47.3258 120.368C48.2995 120.965 49.2938 121.532 50.3074 122.067M53.3926 123.571C54.4341 124.037 55.4933 124.471 56.5688 124.871M59.8223 125.962C60.9144 126.289 62.0212 126.581 63.1413 126.839M66.5079 127.498C67.6317 127.68 68.7671 127.827 69.9131 127.938M73.3364 128.157C73.9071 128.175 74.4801 128.184 75.0551 128.184C75.6227 128.184 76.1884 128.175 76.7518 128.157M80.1381 127.943C81.2705 127.836 82.3927 127.692 83.5036 127.514M86.8346 126.87C87.9422 126.619 89.0368 126.333 90.1172 126.013M93.338 124.947C94.4028 124.557 95.4518 124.133 96.4836 123.677M99.5414 122.207C100.546 121.684 101.533 121.13 102.499 120.546M105.345 118.699C106.275 118.053 107.183 117.378 108.068 116.675M110.657 114.483C111.497 113.725 112.313 112.941 113.103 112.132M115.395 109.63C116.132 108.773 116.842 107.892 117.524 106.989"/><path d="M22.25 71.0791C23.4926 71.0791 24.5 70.0717 24.5 68.8291C24.5 67.5865 23.4926 66.5791 22.25 66.5791C21.0074 66.5791 20 67.5865 20 68.8291C20 70.0717 21.0074 71.0791 22.25 71.0791Z" fill="currentColor" stroke="none"/></g><g class="galaxy-inner"><path d="M105.91 31.7109C119.419 41.3695 128.239 57.1766 128.239 74.9991C128.239 79.0754 127.775 83.0385 126.903 86.843" stroke-miterlimit="10"/><path d="M39.252 66.1341C43.1471 50.7347 56.9499 39.2192 73.459 38.8115" stroke-miterlimit="10"/><path d="M89.4004 42.084C89.9231 42.3237 90.4391 42.5756 90.9482 42.8392M93.5673 105.674C94.0839 105.349 94.5918 105.011 95.0905 104.66M93.9262 44.5662C94.8924 45.1896 95.8271 45.8579 96.7274 46.5679M99.3271 48.825C100.157 49.6176 100.95 50.4492 101.703 51.3169M103.833 54.0215C104.499 54.9542 105.121 55.9197 105.698 56.915M107.28 59.9727C107.757 61.0123 108.186 62.0782 108.564 63.1675M109.535 66.4698C109.804 67.5779 110.022 68.7058 110.186 69.8507M110.511 73.2778C110.538 73.8486 110.552 74.4229 110.552 75.0002C110.552 75.6139 110.537 76.2241 110.506 76.8304M110.139 80.4699C109.954 81.6852 109.709 82.8807 109.405 84.0534M108.31 87.5436C107.885 88.6924 107.402 89.8139 106.866 90.9047M105.089 94.1024C104.443 95.1394 103.745 96.1414 103 97.1051M100.62 99.8835C99.7812 100.769 98.8983 101.613 97.9748 102.41"/><path d="M38.8535 82.0771C42.1485 98.6655 56.8119 111.2 74.3514 111.2C75.4497 111.2 76.5481 111.155 77.6238 111.053" stroke-miterlimit="10"/><path d="M87.2754 43.3115C88.518 43.3115 89.5254 42.3042 89.5254 41.0615C89.5254 39.8189 88.518 38.8115 87.2754 38.8115C86.0327 38.8115 85.0254 39.8189 85.0254 41.0615C85.0254 42.3042 86.0327 43.3115 87.2754 43.3115Z" fill="currentColor" stroke="none"/><path d="M126.309 89.9092C127.551 89.9092 128.559 88.9018 128.559 87.6592C128.559 86.4165 127.551 85.4092 126.309 85.4092C125.066 85.4092 124.059 86.4165 124.059 87.6592C124.059 88.9018 125.066 89.9092 126.309 89.9092Z" fill="currentColor" stroke="none"/></g><g class="galaxy-core"><path d="M75.0551 94.2147C64.4567 94.2147 55.8398 85.5979 55.8398 74.9995C55.8398 64.401 64.4567 55.7842 75.0551 55.7842C85.6535 55.7842 94.2704 64.401 94.2704 74.9995C94.2704 85.5979 85.6535 94.2147 75.0551 94.2147Z" stroke-miterlimit="10"/></g></svg>
+                  </span>
+                  <span class="step-caption">Clues are analyzed locally</span>
+                  <span class="step-help" aria-hidden="true">?</span>
+                </button>
+                <div class="step-pop" id="step-pop-3" role="note" hidden><strong>Clues are analyzed locally</strong>Everything is read on your computer. Prompts, code, commands and file paths are never kept.</div>
+              </li>
+              <li>
+                <button class="step" type="button" aria-expanded="false" aria-controls="step-pop-4">
+                  <span class="step-num" aria-hidden="true">04</span>
+                  <span class="process-art process-replay" aria-hidden="true">
+                    <svg class="line-icon" viewBox="0 0 150 150" fill="none" stroke="currentColor" stroke-width="1"><g class="sun-rays"><path d="M55.6966 40.7053L54.7655 39.0918M48.2478 27.7969L49.1789 29.4104M51.0411 32.6376L52.9033 35.8647"/><path d="M41.2016 55.1978L39.5882 54.2667M28.2947 47.749L29.908 48.6801M33.1348 50.5423L36.3615 52.4045"/><path d="M41.2016 94.7998L39.5882 95.7323M28.2947 102.26L29.908 101.327M33.1348 99.4622L36.3615 97.5972"/><path d="M55.6966 109.295L54.7655 110.91M48.2478 122.214L49.1789 120.599M51.0411 117.37L52.9033 114.14"/><path d="M102.762 122.214L101.83 120.599M95.3025 109.295L96.235 110.91M98.0999 114.14L99.9648 117.37"/><path d="M122.704 102.26L121.09 101.327M109.797 94.7998L111.41 95.7323M114.637 97.5972L117.863 99.4622"/><path d="M122.704 47.749L121.09 48.6801M109.797 55.1978L111.41 54.2667M114.637 52.4045L117.863 50.5423"/><path d="M102.762 27.7969L101.83 29.4104M95.3025 40.7053L96.235 39.0918M98.0999 35.8647L99.9648 32.6376"/></g><g class="sun-cross"><path d="M75.4919 45.4636L75.4919 20.5" stroke-miterlimit="10"/><path d="M75.4919 129.5L75.4919 104.536" stroke-miterlimit="10"/><path d="M20.9998 75H45.9669" stroke-miterlimit="10"/><path d="M105.033 75H130" stroke-miterlimit="10"/></g><g class="sun-core"><path d="M105.032 75.0002C105.032 91.3126 91.8098 104.536 75.4993 104.536C59.1888 104.536 45.9666 91.3126 45.9666 75.0002C45.9666 58.6877 59.1888 45.4639 75.4993 45.4639C91.8098 45.4639 105.032 58.6877 105.032 75.0002Z" stroke-miterlimit="10"/><path d="M75.5056 70.4707V79.5394" stroke-miterlimit="10"/><path d="M80.0342 75H70.9666" stroke-miterlimit="10"/></g></svg>
+                  </span>
+                  <span class="step-caption">Your replay comes alive</span>
+                  <span class="step-help" aria-hidden="true">?</span>
+                </button>
+                <div class="step-pop" id="step-pop-4" role="note" hidden><strong>Your replay comes alive</strong>You sit in the middle, with your agents and the sub-agents they started around you. After the replay, a map shows every system they reached outside this computer.</div>
+              </li>
+            </ol>
+          </div>
+          </div>
+          <!-- Play block: the Play button sits in its own box. The dates and
+               length sit bottom left, the privacy line bottom right. -->
+          <div class="intro-actions">
+            <button class="primary" id="start" type="button"><span class="start-disc" aria-hidden="true"><svg class="start-ring" viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="47"/><circle class="ring-draw" cx="50" cy="50" r="47" pathLength="100"/></svg><svg class="start-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="start-label">Play My Rewind</span></button>
+          </div>
+          <div class="intro-foot">
+            <p class="intro-meta" id="intro-range"></p>
+            <p class="intro-privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg><span>Runs on your computer. Nothing is uploaded.</span> <button class="link-button" id="how-it-works" type="button">How This Works</button></p>
+          </div>
+        </div>
+        <div class="recap hidden" id="recap" role="region" aria-label="Your rewind summary" data-stage="finale">
+          <div class="recap-content">
+            <!-- The card page leads with Your year, rewound. Every detail is a
+                 tab. Watch Again and Share My Card sit together at the bottom; Share My Card
+                 opens the share card in a pop-up. -->
+            <section class="finale" id="finale" aria-label="Your summary">
+              <div class="finale-side">
+                <!-- The page leads with the title and your hero, side by side. -->
+                <div class="finale-hero">
+                  <div class="finale-head">
+                    <h2 id="finale-title" tabindex="-1">Your year, <em>rewound</em></h2>
+                    <p class="finale-summary" id="recap-summary"></p>
+                  </div>
+                  <figure class="finale-persona" id="finale-persona">
+                    <img class="persona-photo finale-photo" id="finale-photo" alt="" aria-hidden="true">
+                    <figcaption>
+                      <span class="poster-kicker">Your agent persona</span>
+                      <span class="persona-name" id="finale-persona-name"></span>
+                      <span class="finale-rule" aria-hidden="true"></span>
+                      <span class="finale-tagline" id="finale-tagline"></span>
+                    </figcaption>
+                  </figure>
+                </div>
+                <div class="finale-board">
+                <div class="finale-tabs" id="finale-tabs" role="tablist" aria-label="Details" aria-orientation="vertical">
+                  <button class="finale-tab" id="recap-access-title" type="button" role="tab" aria-selected="true" aria-controls="recap-access-panel"><strong id="recap-systems-count"></strong><span class="tab-label">Access</span><span class="detail-note" id="recap-systems-line"></span></button>
+                  <button class="finale-tab" id="recap-models-toggle" type="button" role="tab" aria-selected="false" aria-controls="recap-models-panel" tabindex="-1"><strong id="recap-models-count"></strong><span class="tab-label" id="recap-models-title">AI tokens by model</span><span class="detail-note" id="recap-models-note">AI tokens, not access tokens.</span></button>
+                  <button class="finale-tab" id="level-toggle" type="button" role="tab" aria-selected="false" aria-controls="level-panel" tabindex="-1"><strong id="level-count"></strong><span class="tab-label">Level</span><span class="detail-note" id="level-note">Your level and badges.</span></button>
+                  <button class="finale-tab" id="storage-toggle" type="button" role="tab" aria-selected="false" aria-controls="storage-panel" tabindex="-1"><strong id="storage-total" hidden></strong><span class="tab-label" id="storage-title">Storage</span><span class="detail-note" id="storage-line">History size, and a way to tidy it.</span></button>
+                </div>
+                  <div class="identity-expand detail-panel finale-panel" id="recap-access-panel" role="tabpanel" aria-labelledby="recap-access-title" tabindex="0">
+                      <!-- The map opens from the top of the Access panel. -->
+                      <button class="outline map-open" id="open-map" type="button" aria-haspopup="dialog" aria-controls="map"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21M12 11c-3 0-6 1-7 4M12 15c3 0 6 1 7 4"/></svg>Show The Access Map</button>
+                      <p class="recap-you" id="recap-you" hidden></p>
+                      <p class="list-caption"><span>System and how agents got in</span><span>Agents and sub-agents that used it.</span></p>
+                      <div class="recap-bars" id="recap-access-bars"></div>
+                      <div class="local-group" id="recap-local-group">
+                        <h4 class="recap-subtitle">This computer, the web and other agents</h4>
+                        <div class="recap-bars" id="recap-local-bars"></div>
+                      </div>
+                      <p class="recap-note">From tool and program names only. Commands, paths and message text stay out.</p>
+                    </div>
+                  <div class="detail-panel finale-panel" id="recap-models-panel" role="tabpanel" aria-labelledby="recap-models-toggle" tabindex="0" hidden>
+                      <div class="token-sum">
+                        <p class="token-total"><strong id="recap-token-total"></strong> <span>AI tokens, split by model</span></p>
+                        <div class="token-split" id="recap-token-split" aria-hidden="true"></div>
+                      </div>
+                      <div class="recap-bars" id="recap-model-bars"></div>
+                      <p class="recap-note">AI tokens: input, output and cache. Not access tokens.</p>
+                      <div class="coverage-slot" id="finale-coverage-slot"><p id="recap-coverage"></p></div>
+                    </div>
+                  <div class="detail-panel finale-panel" id="level-panel" role="tabpanel" aria-labelledby="level-toggle" tabindex="0" hidden>
+                    <div class="story-level" id="story-level">
+                      <div class="level-row"><canvas class="rank-portrait" id="rank-portrait" aria-hidden="true"></canvas><div class="level-text"><p class="level-head"><span class="level-label">Level</span> <strong id="rank-title"></strong></p><p class="level-fact" id="rank-subtitle"></p><p class="level-rule" id="rank-rule"></p></div></div>
+                      <div class="badge-rows" id="profile-badges"></div>
+                      <button class="link-button level-more" id="level-more" type="button">What Levels And Badges Mean</button>
+                    </div>
+                  </div>
+                  <div class="detail-panel finale-panel" id="storage-panel" role="tabpanel" aria-labelledby="storage-toggle" tabindex="0" hidden>
+                      <div class="storage-view" id="storage-view" hidden>
+                        <div class="storage-bar" id="storage-bar" role="img"></div>
+                        <ul class="storage-list" id="storage-list"></ul>
+                        <p class="recap-note" id="storage-note">Size of the history files Rewind found. The folders may hold more.</p>
+                        <p class="storage-fact" id="storage-cleanup" hidden>By default, Claude Code deletes sessions with no activity for 30 days. The cleanupPeriodDays setting changes this.</p>
+                      </div>
+                      <section class="tidy" id="tidy" aria-labelledby="tidy-title">
+                        <div class="tidy-head">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"/></svg>
+                          <h4 id="tidy-title">Tidy Up Your Agent History</h4>
+                        </div>
+                        <p>Copy this prompt into your coding agent. It looks first and changes nothing until you say yes. Only items you approve go to the Trash.</p>
+                        <p class="tidy-warning">Items go to the Trash. Once you empty it, they are gone and will not appear in future rewinds.</p>
+                        <div class="tidy-actions">
+                          <button class="outline tidy-copy" id="copy-tidy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copy Tidy Up Prompt</button>
+                          <span class="tidy-status" id="tidy-status" role="status"></span>
+                        </div>
+                        <details class="tidy-prompt">
+                          <summary>See The Prompt</summary>
+                          <pre id="tidy-text"></pre>
+                        </details>
+                      </section>
+                    </div>
+                </div>
+              </div>
+              <div class="finale-actions">
+                <p class="product-line">See your identity with <a href="https://www.cyera.com/" target="_blank" rel="noopener noreferrer">Cyera</a>.</p>
+                <button class="outline again-button" id="again" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/></svg>Watch Again</button>
+                <button class="primary" id="open-share" type="button" aria-haspopup="dialog" aria-controls="share-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v6h14v-6"/></svg>Share My Card</button>
+              </div>
+            </section>
+            <dialog class="share-dialog" id="share-dialog" aria-labelledby="share-dialog-title" data-format="portrait">
+              <button class="quiet close icon-button" id="close-share" type="button" aria-label="Close share card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+              <div class="finale-card">
+                <div class="share-head"><h2 id="share-dialog-title">Share your card</h2><p>Pick a shape, then post it or save it.</p></div>
+                <div class="format-toggle" role="group" aria-label="Card shape">
+                  <button type="button" class="format" id="format-portrait" aria-pressed="true">Post 4:5</button>
+                  <button type="button" class="format" id="format-story" aria-pressed="false">Story 9:16</button>
+                </div>
+                <!-- Share On LinkedIn and Share On X sit right under the card shape choice. -->
+                <div class="share-top-row">
+                  <button class="outline share-top" id="share-linkedin" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5v6M8 7.5v.5M11.5 16.5v-3.5a2.5 2.5 0 0 1 5 0v3.5M11.5 10.5v6"/></svg>Share On LinkedIn</button>
+                  <button class="outline share-top" id="share-x" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5l15 15M19.5 4.5l-15 15"/></svg>Share On X</button>
+                </div>
+                <p class="share-paste" id="share-paste"></p>
+                <canvas class="share-card" id="share-card" width="1080" height="1350" role="img" aria-label="Your share card"></canvas>
+                <!-- The save and share actions sit under the card, so they are not missed. -->
+                <section class="share-block" aria-label="Save and share">
+                  <div class="recap-actions">
+                    <button class="primary" id="save-card" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Save My Card</button>
+                    <a class="outline download" id="download-video" hidden download><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></svg>Save My Video</a>
+                    <button class="video-cancel link-button" id="cancel-video" type="button" hidden>Cancel</button>
+                    
+                  </div>
+                  <p class="video-status" id="video-status" role="status" aria-live="polite"></p>
+                  <!-- How sharing works is one tidy card in the share area. Closed,
+                       it carries the one line everyone needs (check the card); open, three short
+                       steps that say exactly what the buttons do, with the Post with choice in step 1. -->
+                  <details class="share-how" id="share-how">
+                    <summary><span class="share-how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2M12 7.8v.1"/></svg></span><span class="share-how-text"><span class="share-how-title">How Sharing Works</span><span class="share-how-line" id="share-check">Check the card before you post. It shows counts only.</span></span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary>
+                    <ol class="share-steps">
+                      <li><span class="share-step-text">Choose what to post with.</span>
+                        <div class="post-with" id="post-with" role="radiogroup" aria-label="Post with">
+                          <button type="button" class="format" role="radio" data-post="card" aria-checked="true">Card</button>
+                          <button type="button" class="format" role="radio" data-post="video" aria-checked="false" hidden>Video</button>
+                          <button type="button" class="format" role="radio" data-post="text" aria-checked="false">Text Only</button>
+                        </div></li>
+                      <li><span class="share-step-text" id="share-step-2">Share On LinkedIn or Share On X copies your card and opens a new post with your words in it.</span></li>
+                      <li><span class="share-step-text" id="share-step-3">Click in the post, press Ctrl+V to add the card, check it, then post.</span></li>
+                    </ol>
+                    <p class="share-foot share-foot-more"><span class="video-note" id="video-note">Save My Video works in recent Chrome and Edge.</span></p>
+                  </details>
+                </section>
+              </div>
+            </dialog>
+          </div>
+        </div>
+        <section class="milestone hidden" id="milestone" aria-label="Replay milestone">
+          <div class="milestone-card" id="milestone-card" tabindex="0">
+            <canvas id="milestone-art" aria-hidden="true"></canvas>
+            <div class="milestone-body" id="milestone-body">
+              <span class="eyebrow" id="milestone-date"></span>
+              <h2 id="milestone-title"></h2>
+              <p class="milestone-context" id="milestone-context"></p>
+            </div>
+            <div class="reading-track"><div id="reading-progress"></div></div>
+            <button class="milestone-skip" id="milestone-skip" type="button" aria-label="Skip this moment"><span>Skip</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5"/></svg></button>
+          </div>
+        </section>
+        <div class="scene-bottom" aria-label="Legend">
+          <div class="harness-key" id="harness-key"></div>
+          <div class="line-keys" id="line-key"></div>
+        </div>
+      </section>
+      <aside aria-label="Usage counters">
+        <div class="counters">
+          <div class="started-counters">
+            <div class="counter counter-agents" id="agents-counter"><span class="counter-label" id="agents-label">Agents started</span><strong class="counter-value" id="sessions">0</strong></div>
+            <div class="counter counter-helpers" id="helpers-counter"><span class="counter-label" id="helpers-label">Sub-agents started</span><strong class="counter-value" id="helpers">0</strong></div>
+          </div>
+          <div class="counter counter-tokens"><span class="counter-label">AI tokens</span><strong class="counter-value" id="tokens">0</strong></div>
+        </div>
+        <div class="models" id="models">
+          <span class="counter-label">AI tokens by model</span>
+          <div id="model-bars"></div>
+          <span class="models-note" id="models-note"></span>
+        </div>
+        <section class="identity-panel" aria-label="Systems reached">
+          <div class="counter counter-identities" id="systems-counter">
+            <div class="identity-toggle systems-count" id="systems-count"><strong class="counter-value live" id="systems">0</strong><span class="identity-words" id="systems-label">systems</span></div>
+          </div>
+          <p class="panel-note" id="systems-note">Reached outside this computer.</p>
+        </section>
+        <section class="access empty" id="access" aria-label="What your agents accessed">
+          <span class="counter-label access-head"><span>What your agents accessed</span></span>
+          <p class="panel-note access-note" id="access-note">How many agents and sub-agents used each.</p>
+          <div id="access-bars"></div>
+          <button class="access-more" id="access-more" type="button" aria-expanded="false" hidden></button>
+        </section>
+      </aside>
+      <div class="identity-pop access-pop" id="access-pop" role="region" aria-label="Everything your agents accessed" hidden>
+        <p class="identity-pop-lead">Each system with how your agents got in: a connector or the command line (CLI).</p>
+        <p class="identity-pop-lead access-pop-you" id="access-pop-you" hidden></p>
+        <p class="list-caption"><span>System</span><span>Used by</span></p>
+        <div class="access-pop-list" id="access-pop-list"></div>
+        <p class="identity-pop-lead" id="access-pop-empty" hidden>None yet.</p>
+      </div>
+    </main>
+    <div class="time-field" aria-label="Calendar timeline">
+      <div class="timeline-label" id="timeline-label"><span id="scene-date"></span></div>
+      <input id="timeline" type="range" min="0" max="1" step="any" value="0" aria-label="Replay position">
+      <div class="coverage-mark hidden" id="coverage-mark" aria-hidden="true"><span id="coverage-mark-label"></span></div>
+      <div id="beat-marks" aria-hidden="true"></div>
+      <div id="calendar-ticks" aria-hidden="true"></div>
+      <div class="timeline-dates"><span id="range-start"></span><span id="range-end"></span></div>
+    </div>
+    <footer aria-label="Replay controls">
+      <div class="transport">
+        <button id="play" class="play" aria-label="Play replay"></button>
+        <button id="restart" class="quiet icon-button" aria-label="Restart replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/></svg></button>
+        <button class="speed" id="speed" aria-label="Playback speed">Speed 1×</button>
+      </div>
+      <span class="key-hint">Space to pause. Arrow keys to seek.</span>
+    </footer>
+    <div class="endcard hidden" id="endcard" aria-hidden="true">
+      <div class="endcard-inner">
+        <img class="persona-photo endcard-photo" id="endcard-photo" alt="" aria-hidden="true">
+        <div class="endcard-logo" id="endcard-logo"></div>
+        <span class="endcard-label" id="endcard-label">Your agent persona</span>
+        <span class="persona-name" id="endcard-name"></span>
+        <p class="endcard-prompt"><span id="endcard-prompt"></span></p>
+        <p class="endcard-privacy" id="endcard-privacy">Runs on your computer. Nothing is uploaded.</p>
+      </div>
+    </div>
+  </div>
+  <!-- The story: your agent pack, between the replay and the card page. Outside
+       .shell; the video paints it as its own layer after the map. -->
+  <section class="story" id="story" role="dialog" aria-modal="true" aria-label="Your agent pack" hidden>
+    <div class="story-top">
+      <div class="story-bar">
+        <!-- One header on every screen: logo, divider, screen title. -->
+        <div class="story-bar-start"><span class="story-brand" id="story-brand" aria-hidden="true"></span>
+        <span class="divider" aria-hidden="true"></span><span class="story-title">Your Pack</span></div>
+        <div class="story-bar-end"><button id="story-music" class="quiet icon-button music-toggle" type="button" aria-label="Background music" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="music-off" d="M3 3l18 18"/></svg></button>
+        <button class="pill-button story-skip" id="story-skip" type="button">Skip To My Card</button></div>
+      </div>
+    </div>
+    <p class="sr-only" id="story-live" aria-live="polite"></p>
+    <!-- Open Your Pack. A sealed pack, one click opens it, and the cards
+         flip by themselves. The personality is the persona card: it shines like a holo card. -->
+    <div class="story-stage pack-stage" id="story-stage" data-state="sealed">
+      <h2 class="sr-only" id="pack-heading" tabindex="-1"></h2>
+      <div class="pack" id="pack" aria-hidden="true">
+        <span class="pack-strip"></span>
+        <span class="pack-mark" id="pack-mark"></span>
+        <span class="pack-title"><span class="pack-year" id="pack-year"></span> <span class="pack-name">Rewind Pack</span></span>
+        <span class="pack-count" id="pack-count"></span>
+      </div>
+      <ul class="pack-cards" id="pack-cards" aria-label="Your cards"></ul>
+    </div>
+    <div class="story-nav">
+      <span class="story-nav-space" aria-hidden="true"></span>
+      <span class="story-hint" id="story-hint"></span>
+      <button class="primary story-next" id="story-next" type="button">Open My Pack<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+    </div>
+  </section>
+  <!-- The access map, between the replay and the pack. You at the top,
+       one line per way in falling down the calendar, and a branch to each system at the
+       time agents first reached it. Outside .shell; the video paints it as its own layer. -->
+  <section class="map" id="map" role="dialog" aria-modal="true" aria-labelledby="map-title" hidden>
+    <canvas class="map-canvas" id="map-canvas" aria-hidden="true"></canvas>
+    <div class="map-top">
+      <span class="story-brand map-brand" id="map-brand" aria-hidden="true"></span>
+      <span class="divider map-divider" aria-hidden="true"></span>
+      <h2 class="map-title" id="map-title" tabindex="-1">Your access map</h2>
+      <button class="pill-button map-skip" id="map-skip" type="button">Skip To My Pack</button>
+    </div>
+    <p class="sr-only" id="map-live" aria-live="polite"></p>
+    <div class="map-hits" id="map-hits"></div>
+    <span class="map-notch" id="map-notch" aria-hidden="true" hidden></span>
+    <div class="map-card" id="map-card" role="region" aria-labelledby="map-card-name" hidden>
+      <button class="quiet icon-button map-card-close" id="map-card-close" type="button" aria-label="Close details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="map-card-facts">
+        <div class="tip-head"><span id="map-card-logo"></span><strong id="map-card-name" tabindex="-1"></strong></div>
+        <dl class="tip-rows" id="map-card-rows"></dl>
+      </div>
+      <div class="map-when" id="map-when">
+        <p class="map-card-label">When it was reached</p>
+        <div class="map-days" id="map-days" role="img"></div>
+        <p class="map-days-range" aria-hidden="true"><span id="map-days-from"></span><span id="map-days-to"></span></p>
+        <p class="map-days-note" id="map-days-note"></p>
+      </div>
+      <div class="map-card-side">
+        <p class="map-card-label" id="map-card-agents-label">Most active here</p>
+        <ul class="map-card-agents" id="map-card-agents" aria-labelledby="map-card-agents-label"></ul>
+      </div>
+    </div>
+    <div class="map-nav">
+      <span class="story-hint map-hint" id="map-hint"></span>
+      <div class="map-actions">
+        <button class="outline map-again" id="map-again" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/></svg>Watch The Map Again</button>
+        <button class="primary map-next" id="map-next" type="button" hidden>Continue<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <dialog id="about" aria-labelledby="about-title">
+    <button class="quiet close icon-button" id="close-about" type="button" aria-label="Close about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="about-title">Your data <em>stays</em> here</h2>
+    <div class="about-blocks">
+      <section>
+        <h3>What we use</h3>
+        <ul><li>When sessions ran</li><li>Model names and AI token counts</li><li>Tool and program names</li><li>Which agent sent to which</li></ul>
+      </section>
+      <section>
+        <h3>What we never keep or show</h3>
+        <ul><li>Prompts, code and message text</li><li>Commands, arguments and file paths</li><li>Keys, access tokens and passwords</li></ul>
+      </section>
+      <section>
+        <h3>Where it runs</h3>
+        <ul><li>Runs on your computer. Nothing is uploaded.</li><li>Rewind does not send your history to any AI model.</li><li>Share opens LinkedIn or X with a short post of counts. Nothing is sent until you click.</li></ul>
+      </section>
+    </div>
+    <p id="data-note"></p>
+    <p class="about-identity">Agents reach systems with logins: a connector login or a command-line login. These are non-human identities. Rewind infers them from tool and program names. It never sees the keys.</p>
+    <details>
+      <summary>Systems And How Agents Got In</summary>
+      <p>Systems are places outside this computer, like GitHub, Slack, a cloud, another computer or sites in your browser. All unnamed connectors count as one system. So do all other computers, and all browser sites.</p>
+      <p>Each system shows how many agents and sub-agents used it, and how they got in:</p>
+      <ul>
+        <li><strong>Connector.</strong> The login behind a connector like Slack or Notion.</li>
+        <li><strong>Command line (CLI).</strong> A program on this computer, like git, gh, ssh, aws, gcloud, az, kubectl or snowsql. Only git push counts as using your Git credentials.</li>
+      </ul>
+      <p>Agents that used the shell, your files, Docker or agent tools acted as you, under your user account.</p>
+      <p>Local tools and public web pages are shown but never counted as systems. Built-in app tools are not shown.</p>
+      <p>Browser control means a browser an agent drives with a tool. Ordinary web pages do not count.</p>
+      <p>After the replay, a map shows each system your agents reached, with the most used in the middle. Click one to see how and when.</p>
+    </details>
+    <details>
+      <summary>How The Replay Works</summary>
+      <p>Quiet stretches pass fast. Busy moments slow down. Agents fade after their last recorded activity.</p>
+      <p>AI tokens include input, output and cache. Missing usage is not counted. Totals are not a cost.</p>
+      <p>A send means one agent asked to message another. Rewind shows a send only when the history names both agents. It does not prove the message arrived. <a id="agent-communication-link" href="https://code.claude.com/docs/en/agent-teams#messages-between-agents" target="_blank" rel="noopener noreferrer">How Claude agents message each other</a></p>
+      <p>The first agent and first message shown are the earliest Rewind found. Older history may be missing.</p>
+    </details>
+    <details>
+      <summary>Why Some Counts Are Partial</summary>
+      <p id="coverage-note"></p>
+      <div id="coverage"></div>
+    </details>
+    <details>
+      <summary>Storage And Tidying Up</summary>
+      <p>Rewind adds up history file sizes per tool. It reads sizes only and never shows your paths. By default, Claude Code deletes sessions with no activity for 30 days. You can change this with the cleanupPeriodDays setting.</p>
+      <p>The Tidy Up Prompt is text you copy into your own agent. Rewind never deletes anything. The prompt asks your agent to look first and change nothing until you approve. It asks for approved items to go to the Trash, and for settings, memory, login and credential files to stay untouched.</p>
+    </details>
+    <details>
+      <summary>Level, Badges And Personalities</summary>
+      <p id="profile-note"></p>
+      <ul id="about-ladder"></ul>
+      <ul id="profile-rules"></ul>
+      <p id="profile-earned"></p>
+      <p>Your personality comes from fixed rules, checked in order. The first one that fits is yours. It never compares you with other people.</p>
+      <ul id="persona-rules"></ul>
+    </details>
+    <p class="about-links"><button class="link-button" id="about-assets" type="button">What Each Picture Means</button></p>
+    <p class="muted">Made by Cyera. The Cyera logo is used with permission. Product logos belong to their owners and only name each tool.</p>
+  </dialog>
+  <dialog id="assets" aria-labelledby="assets-title"></dialog>
+  <script id="persona-photos" type="application/json">/* REWIND_PHOTOS */</script>
+  <script id="rewind-data" type="application/json">/* REWIND_DATA */</script>
+  <script>/* REWIND_SCRIPT */</script>
+</body>
+</html>
